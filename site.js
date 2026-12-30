@@ -20,7 +20,8 @@ const menuFor = {top: 'about', 'other-publications': 'publications'};
 let active;
 function markSection() {
   const headerHeight = document.querySelector('header').offsetHeight;
-  const section = targets.filter(s => s.getBoundingClientRect().top <= headerHeight + 70).pop() || targets[0];
+  const atEnd = window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+  const section = atEnd ? targets[targets.length - 1] : targets.filter(s => s.getBoundingClientRect().top <= headerHeight + 70).pop() || targets[0];
   if (active === section) return;
   active = section;
   links.forEach(a => {
